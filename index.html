@@ -1,0 +1,571 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Le 4 Stelle Azzurre - Storia, Società e Cultura dei Mondiali</title>
+
+    <!-- Font base + i 4 Font Storici per le vittorie dell'Italia -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;900&family=Comfortaa:wght@500;700&family=Fredoka:wght@500;700&family=Inter:wght@400;600;800&family=Playfair+Display:ital,wght@0,700;1,600&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --font-pagina: 'Inter', sans-serif;
+            --colore-sfondo: #f4f6f9;
+            --colore-testo: #1e293b;
+            --colore-primario: #0055a5;
+            --colore-scuro: #002b54;
+            --colore-oro: #d4af37;
+            --bianco: #ffffff;
+            --bordo-morbido: 12px;
+            --ombra: 0 4px 15px rgba(0, 0, 0, 0.08);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: var(--font-pagina);
+            background-color: var(--colore-sfondo);
+            color: var(--colore-testo);
+            line-height: 1.7;
+        }
+
+        header {
+            background: linear-gradient(135deg, var(--colore-primario), var(--colore-scuro));
+            color: var(--bianco);
+            padding: 3rem 1.5rem 2rem;
+            text-align: center;
+            border-bottom: 5px solid var(--colore-oro);
+        }
+
+        .stelle-header {
+            font-size: 1.6rem;
+            color: var(--colore-oro);
+            letter-spacing: 6px;
+            margin-bottom: 0.4rem;
+        }
+
+        header h1 {
+            font-size: 2.5rem;
+            font-weight: 800;
+            margin-bottom: 0.75rem;
+        }
+
+        header p {
+            max-width: 750px;
+            margin: 0 auto 1.8rem;
+            font-size: 1.05rem;
+            color: #e2e8f0;
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 0.75rem;
+        }
+
+        nav a {
+            display: inline-block;
+            text-decoration: none;
+            color: var(--bianco);
+            background-color: rgba(255, 255, 255, 0.12);
+            padding: 0.6rem 1.2rem;
+            border-radius: 30px;
+            font-weight: 600;
+            font-size: 0.95rem;
+            border: 1px solid rgba(255, 255, 255, 0.25);
+            transition: all 0.2s ease;
+        }
+
+        nav a:hover {
+            background-color: var(--colore-oro);
+            color: var(--colore-scuro);
+            transform: translateY(-2px);
+        }
+
+        main {
+            max-width: 1150px;
+            margin: 0 auto;
+            padding: 2.5rem 1.25rem;
+        }
+
+        section {
+            margin-bottom: 4.5rem;
+            scroll-margin-top: 1.5rem;
+        }
+
+        section > h2 {
+            font-size: 1.95rem;
+            color: var(--colore-primario);
+            border-left: 6px solid var(--colore-oro);
+            padding-left: 0.9rem;
+            margin-bottom: 0.6rem;
+        }
+
+        section > p {
+            font-size: 1.05rem;
+            color: #475569;
+            margin-bottom: 2rem;
+        }
+
+        /* SEZIONE 1: LE 4 EDIZIONI */
+        .griglia-edizioni {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(460px, 1fr));
+            gap: 2rem;
+        }
+
+        .scheda-edizione {
+            border-radius: var(--bordo-morbido);
+            padding: 2rem;
+            box-shadow: var(--ombra);
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .scheda-edizione h3 {
+            font-size: 1.45rem;
+            line-height: 1.3;
+            padding-bottom: 0.5rem;
+            border-bottom: 2px solid currentColor;
+        }
+
+        figure {
+            border-radius: 8px;
+            overflow: hidden;
+            border: 1px solid rgba(0, 0, 0, 0.1);
+            background-color: rgba(0, 0, 0, 0.05);
+        }
+
+        figure img {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+            display: block;
+        }
+
+        figcaption {
+            font-size: 0.82rem;
+            padding: 0.45rem 0.75rem;
+            background-color: rgba(255, 255, 255, 0.9);
+            color: #334155;
+            font-style: italic;
+        }
+
+        #edizione-1934 { font-family: 'Cinzel', serif; background-color: #f7f1e3; color: #4a3520; border: 2px solid #b8860b; }
+        #edizione-1938 { font-family: 'Playfair Display', serif; background-color: #eef2f7; color: #1b2a49; border: 2px solid #2c4a7c; }
+        #edizione-1982 { font-family: 'Fredoka', sans-serif; background-color: #fff6eb; color: #9c3d0c; border: 2px solid #f97316; }
+        #edizione-2006 { font-family: 'Comfortaa', sans-serif; background-color: #eaf4ff; color: #003d7a; border: 2px solid #0077e6; }
+
+        /* SEZIONE 2: APPROFONDIMENTO AMPIO + PILLOLA STORICA CASUALE */
+        .dossier-container {
+            display: flex;
+            flex-direction: column;
+            gap: 1.75rem;
+            margin-bottom: 3rem;
+        }
+
+        .dossier-articolo {
+            background-color: var(--bianco);
+            padding: 2rem;
+            border-radius: var(--bordo-morbido);
+            box-shadow: var(--ombra);
+            border-left: 6px solid var(--colore-primario);
+        }
+
+        .dossier-articolo h3 {
+            font-size: 1.4rem;
+            color: var(--colore-primario);
+            margin-bottom: 0.85rem;
+        }
+
+        .dossier-articolo p {
+            margin-bottom: 0.85rem;
+            color: #334155;
+        }
+
+        .dossier-articolo p:last-child {
+            margin-bottom: 0;
+        }
+
+        .box-pillola {
+            background: linear-gradient(135deg, #002b54, #004b93);
+            color: var(--bianco);
+            border-radius: var(--bordo-morbido);
+            padding: 2.2rem;
+            box-shadow: 0 8px 25px rgba(0, 43, 84, 0.2);
+            border: 2px solid var(--colore-oro);
+        }
+
+        .pillola-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+            padding-bottom: 1rem;
+        }
+
+        .pillola-header h3 {
+            font-size: 1.5rem;
+            color: var(--colore-oro);
+        }
+
+        .btn-pillola {
+            background-color: var(--colore-oro);
+            color: #002b54;
+            border: none;
+            padding: 0.75rem 1.4rem;
+            border-radius: 30px;
+            font-weight: 800;
+            font-size: 0.95rem;
+            cursor: pointer;
+            transition: transform 0.2s, background-color 0.2s;
+        }
+
+        .btn-pillola:hover {
+            background-color: #f3ce53;
+            transform: scale(1.04);
+        }
+
+        .pillola-contenuto {
+            display: grid;
+            grid-template-columns: 1fr 1.4fr;
+            gap: 1.75rem;
+            align-items: center;
+        }
+
+        .pillola-contenuto img {
+            width: 100%;
+            height: 230px;
+            object-fit: cover;
+            border-radius: 10px;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            background-color: #001d3a;
+        }
+
+        .pillola-badge {
+            display: inline-block;
+            background-color: rgba(212, 175, 55, 0.25);
+            color: var(--colore-oro);
+            padding: 0.25rem 0.75rem;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 700;
+            margin-bottom: 0.6rem;
+        }
+
+        .pillola-testo h4 {
+            font-size: 1.35rem;
+            margin-bottom: 0.75rem;
+            color: var(--bianco);
+        }
+
+        .pillola-testo p {
+            color: #e2e8f0;
+            font-size: 1.02rem;
+        }
+
+        /* SEZIONE 3: I CT LEGGENDARI E I SIMBOLI */
+        .griglia-protagonisti {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .scheda-protagonista {
+            background-color: var(--bianco);
+            padding: 1.8rem;
+            border-radius: var(--bordo-morbido);
+            box-shadow: var(--ombra);
+            border-top: 4px solid var(--colore-oro);
+        }
+
+        .scheda-protagonista h3 {
+            font-size: 1.25rem;
+            color: var(--colore-primario);
+            margin-bottom: 0.6rem;
+        }
+
+        .scheda-protagonista p {
+            color: #334155;
+            font-size: 0.98rem;
+        }
+
+        footer {
+            background-color: #0f172a;
+            color: #cbd5e1;
+            text-align: center;
+            padding: 2rem 1rem;
+            font-size: 0.95rem;
+            border-top: 4px solid var(--colore-oro);
+        }
+
+        footer strong {
+            color: var(--bianco);
+        }
+
+        @media (max-width: 768px) {
+            .griglia-edizioni {
+                grid-template-columns: 1fr;
+            }
+            .pillola-contenuto {
+                grid-template-columns: 1fr;
+            }
+            header h1 {
+                font-size: 1.9rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="stelle-header">★ ★ ★ ★</div>
+        <h1>Le 4 Stelle Azzurre</h1>
+        <p>Storia, cultura e società dei quattro Mondiali vinti dall'Italia: come il calcio ha raccontato l'evoluzione del nostro Paese dal 1934 al 2006.</p>
+        
+        <nav aria-label="Menu principale">
+            <ul>
+                <li><a href="#sezione-edizioni">1. Le 4 Edizioni e i Font Storici</a></li>
+                <li><a href="#sezione-storia">2. Società, Geopolitica e Aneddoti</a></li>
+                <li><a href="#sezione-protagonisti">3. I CT Leggendari e i Simboli</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+
+        <!-- =========================================================
+             SEZIONE 1: LE 4 EDIZIONI VINTE DALL'ITALIA
+             ========================================================= -->
+        <section id="sezione-edizioni">
+            <h2>1. Le 4 Edizioni Vinte: Storia e Grafica dell'Epoca</h2>
+            <p>Ogni trionfo dell'Italia porta con sé l'estetica, i colori e i caratteri tipografici del momento storico in cui è stato conquistato.</p>
+
+            <div class="griglia-edizioni">
+                <article id="edizione-1934" class="scheda-edizione">
+                    <h3>1934 – Italia (Finale: Italia – Cecoslovacchia 2-1)</h3>
+                    <figure>
+                        <img src="img/italia-1934.jpg" alt="Finale Mondiali 1934 a Roma" onerror="creaImmagineRiserva(this, '1934 • ROMA', '#4a3520', '#e6d5b8')">
+                        <figcaption>Roma, 10 giugno 1934: lo Stadio Nazionale del PNF gremito per la finale.</figcaption>
+                    </figure>
+                    <p><strong>Tipografia d'epoca:</strong> Caratteri monumentali e squadrati ispirati al Razionalismo italiano degli anni '30 (Font: Cinzel).</p>
+                    <p><strong>Il torneo:</strong> Sotto la guida di Vittorio Pozzo, l'Italia conquista il suo primo titolo mondiale ai tempi supplementari grazie ai gol di Raimundo Orsi e Angelo Schiavio, davanti a oltre 50.000 spettatori a Roma.</p>
+                </article>
+
+                <article id="edizione-1938" class="scheda-edizione">
+                    <h3>1938 – Francia (Finale: Italia – Ungheria 4-2)</h3>
+                    <figure>
+                        <img src="img/italia-1938.jpg" alt="Nazionale italiana 1938" onerror="creaImmagineRiserva(this, '1938 • PARIGI', '#1b2a49', '#d6e2f0')">
+                        <figcaption>Parigi, giugno 1938: gli Azzurri campioni del mondo per la seconda volta consecutiva.</figcaption>
+                    </figure>
+                    <p><strong>Tipografia d'epoca:</strong> Stile classico ed elegante di fine anni '30 (Font: Playfair Display).</p>
+                    <p><strong>Il torneo:</strong> L'Italia diventa la prima nazionale della storia a difendere con successo il titolo mondiale, imponendosi allo Stadio Olimpico di Colombes (Parigi) con le doppiette di Gino Colaussi e Silvio Piola.</p>
+                </article>
+
+                <article id="edizione-1982" class="scheda-edizione">
+                    <h3>1982 – Spagna (Finale: Italia – Germania Ovest 3-1)</h3>
+                    <figure>
+                        <img src="img/italia-1982.jpg" alt="Stadio Santiago Bernabeu Madrid 1982" onerror="creaImmagineRiserva(this, '1982 • MADRID', '#9c3d0c', '#ffe4c4')">
+                        <figcaption>Madrid, 11 luglio 1982: lo Stadio Santiago Bernabéu, teatro della notte magica di Spagna '82.</figcaption>
+                    </figure>
+                    <p><strong>Tipografia d'epoca:</strong> Forme arrotondate e solari ispirate alla mascotte "Naranjito" (Font: Fredoka).</p>
+                    <p><strong>Il torneo:</strong> Dopo un girone iniziale difficile e il "silenzio stampa", gli Azzurri di Bearzot travolgono Argentina e Brasile, trionfando in finale a Madrid con le reti di Paolo Rossi, Marco Tardelli e Alessandro Altobelli.</p>
+                </article>
+
+                <article id="edizione-2006" class="scheda-edizione">
+                    <h3>2006 – Germania (Finale: Italia – Francia 1-1, 5-3 d.c.r.)</h3>
+                    <figure>
+                        <img src="img/italia-2006.jpg" alt="Olympiastadion Berlino 2006" onerror="creaImmagineRiserva(this, '2006 • BERLINO', '#003d7a', '#cce5ff')">
+                        <figcaption>Berlino, 9 luglio 2006: l'Olympiastadion illuminato durante la finale mondiale.</figcaption>
+                    </figure>
+                    <p><strong>Tipografia d'epoca:</strong> Linee morbide e moderne ispirate al logo ufficiale del 2006 (Font: Comfortaa).</p>
+                    <p><strong>Il torneo:</strong> A ventiquattro anni da Madrid, la squadra guidata da Marcello Lippi conquista la quarta stella ai calci di rigore a Berlino, dopo il pareggio nei tempi regolamentari firmato da Marco Materazzi.</p>
+                </article>
+            </div>
+        </section>
+
+        <!-- =========================================================
+             SEZIONE 2: SOCIETÀ, GEOPOLITICA E ANEDDOTI CASUALI (AMPIA)
+             ========================================================= -->
+        <section id="sezione-storia">
+            <h2>2. Società, Geopolitica e Aneddoti</h2>
+            <p>Dietro ogni vittoria sportiva si nasconde il ritratto di un'epoca: le trasformazioni sociali, i media, la politica e le curiosità meno conosciute.</p>
+
+            <div class="dossier-container">
+                <article class="dossier-articolo">
+                    <h3>1934 e 1938: Il calcio tra propaganda, radio e vigilia di guerra</h3>
+                    <p>Negli anni Trenta lo sport smette di essere un semplice passatempo per diventare uno strumento fondamentale di comunicazione di massa. Nel 1934, per la prima volta nella storia, le partite della Nazionale vengono trasmesse in diretta via radio dalla voce inconfondibile di <strong>Nicolò Carosio</strong>: nei bar e nelle piazze si radunano folle immense, e il calcio contribuisce persino a diffondere la lingua italiana unificata in un Paese ancora fortemente legato ai dialetti.</p>
+                    <p>Quattro anni dopo, in Francia nel 1938, il clima internazionale è drammatico. L'Europa è sull'orlo della Seconda Guerra Mondiale: l'Austria è appena stata annessa alla Germania nazista (Anschluss) e la sua squadra viene cancellata dal torneo. L'Italia gioca a Parigi in un'atmosfera di forte tensione politica, scendendo in campo contro i padroni di casa francesi con una storica divisa completamente nera.</p>
+                </article>
+
+                <article class="dossier-articolo">
+                    <h3>1982: L'uscita dagli Anni di Piombo e la festa collettiva</h3>
+                    <p>L'Italia che arriva ai Mondiali di Spagna nel giugno 1982 è un Paese ferito, che sta faticosamente uscendo dal decennio più buio della storia repubblicana, segnato dal terrorismo politico (gli "Anni di Piombo") e da una pesante crisi economica. La vittoria contro la Germania Ovest a Madrid scatena una liberazione emotiva senza precedenti: milioni di cittadini scendono nelle strade sventolando il tricolore senza più divisioni ideologiche.</p>
+                    <p>L'immagine del Presidente della Repubblica <strong>Sandro Pertini</strong> che esulta in tribuna accanto al Re di Spagna Juan Carlos e che poi gioca a scopone scientifico sull'aereo di ritorno con Bearzot, Zoff e Causio diventa il simbolo di un'Italia ritrovata, capace di guardare al futuro con ottimismo.</p>
+                </article>
+
+                <article class="dossier-articolo">
+                    <h3>2006: La Germania riunificata e il riscatto dopo Calciopoli</h3>
+                    <p>Il Mondiale del 2006 rappresenta un momento storico anche per la nazione ospitante: per la prima volta la Germania organizzava il torneo come Paese riunificato dopo la caduta del Muro di Berlino, scegliendo il motto <em>"Il mondo ospite tra amici"</em> per mostrare un volto aperto, moderno e festoso.</p>
+                    <p>Sul fronte italiano, la spedizione parte tra mille polemiche a causa dello scandalo sportivo di Calciopoli, esploso poche settimane prima del ritiro. Proprio le difficoltà cementano il gruppo di Marcello Lippi, che attraversa tutta la Germania sostenuto da milioni di emigrati italiani e riporta la Coppa del Mondo a Roma, nella prima grande festa nazionale dell'era dei social media e degli smartphone.</p>
+                </article>
+            </div>
+
+            <!-- Box Interattivo "Pillola Storica Casuale" -->
+            <div class="box-pillola">
+                <div class="pillola-header">
+                    <h3>🎲 Pillola Storica Casuale (Aneddoti e Curiosità)</h3>
+                    <button type="button" class="btn-pillola" id="btn-nuova-pillola">Scopri un altro aneddoto ↻</button>
+                </div>
+
+                <div class="pillola-contenuto">
+                    <img id="pillola-img" src="img/coppa-rimet.jpg" alt="Immagine storica del Mondiale">
+                    <div class="pillola-testo">
+                        <span id="pillola-anno" class="pillola-badge"></span>
+                        <h4 id="pillola-titolo"></h4>
+                        <p id="pillola-descrizione"></p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =========================================================
+             SEZIONE 3: I CT LEGGENDARI E I SIMBOLI DELL'EPOCA
+             ========================================================= -->
+        <section id="sezione-protagonisti">
+            <h2>3. I CT Leggendari e i Simboli dell'Epoca</h2>
+            <p>Gli uomini in panchina che hanno guidato le imprese azzurre e gli oggetti che hanno reso indimenticabili quei quattro tornei.</p>
+
+            <div class="griglia-protagonisti">
+                <article class="scheda-protagonista">
+                    <h3>Vittorio Pozzo (CT 1934 e 1938)</h3>
+                    <p>È l'unico allenatore nella storia del calcio ad aver vinto due Mondiali consecutivi (oltre all'oro olimpico del 1936). Giornalista prima che tecnico, introdusse i ritiri pre-partita e un metodo di gioco basato sullo spirito di sacrificio e sulla compattezza del gruppo.</p>
+                </article>
+
+                <article class="scheda-protagonista">
+                    <h3>Enzo Bearzot (CT 1982)</h3>
+                    <p>Soprannominato il "Vecio", difese a oltranza i suoi giocatori dalle critiche della stampa durante il ritiro in Spagna, proclamando il famoso silenzio stampa e trasformando la pressione mediatica nella forza vincente di Paolo Rossi e compagni.</p>
+                </article>
+
+                <article class="scheda-protagonista">
+                    <h3>Marcello Lippi (CT 2006)</h3>
+                    <p>Riuscì a isolare lo spogliatoio dalle tempeste giudiziarie del calcio italiano dell'estate 2006, costruendo una squadra coraggiosa in cui ben 10 giocatori diversi andarono a segno durante il torneo, fino alla storica semifinale contro la Germania a Dortmund.</p>
+                </article>
+            </div>
+        </section>
+
+    </main>
+
+    <footer>
+        <p>Progetto scolastico realizzato da <strong>[Tuo Nome e Cognome]</strong> – Classe <strong>[Tua Classe]</strong> – Anno Scolastico 2026/2027.</p>
+        <p>Sito sviluppato con HTML5 semantico, CSS3 e JavaScript puro.</p>
+    </footer>
+
+    <!-- =========================================================
+         JAVASCRIPT: GESTIONE IMMAGINI DI RISERVA + PILLOLE CASUALI
+         ========================================================= -->
+    <script>
+        function creaImmagineRiserva(imgElement, testo, coloreTesto, coloreSfondo) {
+            imgElement.onerror = null;
+            const svg = `
+                <svg xmlns="http://www.w3.org/2000/svg" width="600" height="300" viewBox="0 0 600 300">
+                    <rect width="600" height="300" fill="${coloreSfondo}"/>
+                    <circle cx="300" cy="120" r="45" fill="${coloreTesto}" opacity="0.15"/>
+                    <text x="300" y="132" font-family="sans-serif" font-size="38" text-anchor="middle" fill="${coloreTesto}">🏆</text>
+                    <text x="300" y="195" font-family="sans-serif" font-weight="bold" font-size="24" text-anchor="middle" fill="${coloreTesto}">${testo}</text>
+                    <text x="300" y="225" font-family="sans-serif" font-size="13" text-anchor="middle" fill="${coloreTesto}" opacity="0.7">Salva la foto in: ${imgElement.getAttribute('src')}</text>
+                </svg>
+            `;
+            imgElement.src = 'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent(svg);
+        }
+
+        const aneddoti = [
+            {
+                anno: "1934 • Italia",
+                titolo: "La Coppa Rimet salvata in una scatola da scarpe",
+                descrizione: "Durante la Seconda Guerra Mondiale, per evitare che il trofeo originale dei Mondiali venisse requisito e fuso, il dirigente FIFA Ottorino Barassi lo nascose in una scatola da scarpe sotto il proprio letto.",
+                immagine: "img/coppa-rimet.jpg",
+                etichettaGrafica: "COPPA JULES RIMET"
+            },
+            {
+                anno: "1934 • Roma",
+                titolo: "L'invenzione della radiocronaca sportiva",
+                descrizione: "Per la finale del 10 giugno 1934 a Roma, migliaia di persone si radunarono nelle piazze attorno agli altoparlanti per ascoltare la voce di Nicolò Carosio: nacque il rito collettivo di seguire la Nazionale.",
+                immagine: "img/radio-1934.jpg",
+                etichettaGrafica: "1934 • LA RADIO"
+            },
+            {
+                anno: "1938 • Parigi",
+                titolo: "La storica maglia nera nei quarti di finale",
+                descrizione: "Il 12 giugno 1938, contro la Francia padrona di casa, l'Italia scese in campo con una maglia completamente nera e lo scudetto tricolore sul petto, vincendo 3-1.",
+                immagine: "img/maglia-nera.jpg",
+                etichettaGrafica: "1938 • MAGLIA NERA"
+            },
+            {
+                anno: "1982 • Madrid",
+                titolo: "La partita a scopone scientifico sull'aereo presidenziale",
+                descrizione: "Sul volo di ritorno da Madrid, il Presidente Sandro Pertini sfidò a scopone scientifico Dino Zoff, Franco Causio ed Enzo Bearzot con la Coppa del Mondo appoggiata sul tavolino.",
+                immagine: "img/pertini-1982.jpg",
+                etichettaGrafica: "1982 • PERTINI E ZOFF"
+            },
+            {
+                anno: "1982 • Barcellona",
+                titolo: "La maglia strappata di Zico",
+                descrizione: "Nella celebre sfida Italia-Brasile 3-2, la marcatura strettissima di Claudio Gentile sul fuoriclasse brasiliano Zico fu talmente intensa che la maglia gialla di Zico si strappò in campo.",
+                immagine: "img/zico-gentile.jpg",
+                etichettaGrafica: "1982 • ITALIA-BRASILE"
+            },
+            {
+                anno: "2006 • Berlino",
+                titolo: "I 5 rigoristi infallibili",
+                descrizione: "Nella finale di Berlino contro la Francia decisa ai rigori, l'Italia non sbagliò un tiro: Pirlo, Materazzi, De Rossi, Del Piero e infine Fabio Grosso trasformarono tutti i penalty.",
+                immagine: "img/rigori-2006.jpg",
+                etichettaGrafica: "2006 • RIGORI BERLINO"
+            }
+        ];
+
+        let indiceCorrente = -1;
+
+        function mostraPillolaCasuale() {
+            let nuovoIndice;
+            do {
+                nuovoIndice = Math.floor(Math.random() * aneddoti.length);
+            } while (nuovoIndice === indiceCorrente && aneddoti.length > 1);
+
+            indiceCorrente = nuovoIndice;
+            const aneddoto = aneddoti[indiceCorrente];
+
+            const imgEl = document.getElementById('pillola-img');
+            imgEl.onerror = function() {
+                creaImmagineRiserva(this, aneddoto.etichettaGrafica, '#ffffff', '#003d7a');
+            };
+            imgEl.src = aneddoto.immagine;
+
+            document.getElementById('pillola-anno').textContent = aneddoto.anno;
+            document.getElementById('pillola-titolo').textContent = aneddoto.titolo;
+            document.getElementById('pillola-descrizione').textContent = aneddoto.descrizione;
+        }
+
+        mostraPillolaCasuale();
+        document.getElementById('btn-nuova-pillola').addEventListener('click', mostraPillolaCasuale);
+    </script>
+
+</body>
+</html>
